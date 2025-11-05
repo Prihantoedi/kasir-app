@@ -63,6 +63,7 @@
 
 <script>
     const products = @json($products);
+
     const searchInput = document.getElementById('searchProduct');
     const cartBody = document.getElementById('cartBody');
     const totalEl = document.getElementById('totalAmount');
@@ -73,15 +74,123 @@
     const totalInput = document.getElementById('totalInput');
     let cart = [];
 
+    
     // Tambah produk berdasarkan pencarian
-    searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase();
-        const found = products.find(p => p.name.toLowerCase().includes(query) || p.barcode.includes(query));
-        if (found) {
-            addToCart(found);
-            e.target.value = '';
+
+    let barcodeBuffer = '';
+    let lastKeyTime = 0;
+    let lastInput = '';
+    let typingTimer;
+    let lastAddedId = null;
+
+    searchInput.addEventListener('keydown', (e) => {
+        const currentTime = new Date().getTime();
+        const timeDiff = currentTime - lastKeyTime;
+
+        // Jika waktu antar huruf < 100ms, kemungkinan scanner
+        if (timeDiff < 100) {
+            barcodeBuffer += e.key;
+        } else {
+            barcodeBuffer = e.key;
         }
+
+        lastKeyTime = currentTime;
+
+        // Kalau scanner kirim Enter di akhir (biasanya)
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            handleBarcode(barcodeBuffer);
+            barcodeBuffer = '';
+            return;
+        }
+
+        // Kalau user mengetik manual (lebih lambat)
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(() => {
+            handleManual(searchInput.value);
+        }, 700);
     });
+    
+    function handleBarcode(code) {
+        const query = code.trim().toLowerCase();
+        if (!query) return;
+
+        const found = products.find(p =>
+            (p.bardcode && p.bardcode.toLowerCase() === query) ||
+            (p.name && p.name.toLowerCase() === query)
+        );
+
+        if (found && lastAddedId !== found.id) {
+            addToCart(found);
+            lastAddedId = found.id;
+            searchInput.value = ''; // kosongkan setelah scan
+        }
+    }
+
+    function handleManual(queryText){
+        const query = queryText.trim().toLowerCase();
+        if(!query) return;
+
+        // cari exact match nama dulu
+        let found = products.find(p => p.name.toLowerCase() === query);
+
+        // kalo ga ketemu, coba cocokin barcode exact
+
+        if(!found){
+            found = products.find(p => p.bardcode && p.bardcode === query);
+        }
+
+        // kalo belum ketemu juga, baru fallback: cari yang mirip tapi prioritas pertama
+
+        if(!found){
+            found = products.find(p => 
+                (p.name && p.name.toLowerCase().includes(query)) || 
+                (p.bardcode && p.bardcode.includes(query))
+            );
+        }
+
+        // kalo ada hasil dan tidak sama dengan input sebelumnya
+        if(found && lastInput !== found.id){
+            addToCart(found);
+            lastInput = found.id; // simpan biar gak nambah berkali-kali
+            searchInput.select(); // blok teks biar bisa langsung ketik produk baru
+        }
+    }
+   
+
+    function handleSearch(){
+        const query = searchInput.value.trim().toLowerCase();
+        if(!query) return;
+
+        // cari exact match nama dulu
+        let found = products.find(p => p.name.toLowerCase() === query);
+
+        // kalo ga ketemu, coba cocokin barcode exact
+
+        if(!found){
+            found = products.find(p => p.bardcode && p.bardcode === query);
+        }
+
+        // kalo belum ketemu juga, baru fallback: cari yang mirip tapi prioritas pertama
+
+        if(!found){
+            found = products.find(p => 
+                (p.name && p.name.toLowerCase().includes(query)) || 
+                (p.bardcode && p.bardcode.includes(query))
+            );
+        }
+
+        // kalo ada hasil dan tidak sama dengan input sebelumnya
+        if(found && lastInput !== found.id){
+            addToCart(found);
+            lastInput = found.id; // simpan biar gak nambah berkali-kali
+            searchInput.select(); // blok teks biar bisa langsung ketik produk baru
+        }
+    }
+
+
+
+   
 
     function addToCart(product) {
         const existing = cart.find(item => item.id === product.id);

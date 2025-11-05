@@ -11,6 +11,7 @@
         <span class="font-bold">💰 Kasir</span>
         {{-- <a href="{{ route('transactions.index') }}" class="hover:underline">Riwayat Transaksi</a> --}}
         <a href="{{route('home')}}" class="hover:underline">Riwayat Transaksi</a>
+        <a href="{{route('transactions.create')}}">Transaksi</a>
     </nav>
 
     <main class="py-6">
