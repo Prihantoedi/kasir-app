@@ -30,8 +30,8 @@
 
         <!-- RIGHT: Pembayaran -->
         <div class="bg-white rounded-2xl shadow p-4">
-            {{-- <form id="transactionForm" action="{{ route('transactions.store') }}" method="POST"> --}}
-            <form id="transactionForm">
+            <form id="transactionForm" action="{{ route('transactions.store') }}" method="POST">
+            {{-- <form id="transactionForm"> --}}
                 @csrf
                 <input type="hidden" name="items" id="itemsInput">
                 <input type="hidden" name="total" id="totalInput">
@@ -50,7 +50,7 @@
                     class="w-full border-gray-300 rounded-lg mb-3 px-3 py-2" min="0">
 
                 <label class="block text-sm font-medium mb-1">Kembalian</label>
-                <input type="text" id="change" class="w-full border-gray-300 rounded-lg px-3 py-2 bg-gray-100" readonly>
+                <input type="text" name="change" id="change" class="w-full border-gray-300 rounded-lg px-3 py-2 bg-gray-100" readonly>
 
                 <button type="submit"
                     class="mt-4 w-full bg-indigo-600 text-white font-semibold rounded-lg py-2 hover:bg-indigo-700 transition">
@@ -239,10 +239,10 @@
     }
 
     function calcChange() {
-        const paid = parseFloat(paidInput.value || 0);
-        const total = parseFloat(totalInput.value || 0);
+        const paid = parseInt(paidInput.value || 0);
+        const total = parseInt(totalInput.value || 0);
         const change = paid - total;
-        changeInput.value = change >= 0 ? change.toLocaleString() : '-';
+        changeInput.value = change >= 0 ? change.toString() : '-';
     }
 
     paidInput.addEventListener('input', calcChange);
