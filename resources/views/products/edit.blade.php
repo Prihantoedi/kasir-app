@@ -15,7 +15,7 @@
 
     <div class="mb-3">
       <label class="block text-sm font-medium">Barcode</label>
-      <input type="text" name="barcode" value="{{ old('barcode', $product->barcode) }}"
+      <input type="text" name="barcode" value="{{ old('barcode', $product->bardcode) }}"
              class="w-full border rounded-lg px-3 py-2">
     </div>
 

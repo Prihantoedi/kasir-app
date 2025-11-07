@@ -17,13 +17,20 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         //
-        User::query()->delete();
+        // User::query()->delete();
 
         User::create([
             'name' => 'Kasir Satu',
             'email' => 'kasir@example.com',
             'password' => Hash::make('password'),
             'role' => 'kasir',
+        ]);
+
+        User::create([
+            'name' => 'Admin',
+            'email' => 'admin@example.com',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
         ]);
     }
 }

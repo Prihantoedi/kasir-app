@@ -66,7 +66,8 @@ class ProductController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    // public function edit(string $id)
+    public function edit(Product $product)
     {
         //
         return view('products.edit', compact('product'));
@@ -75,12 +76,12 @@ class ProductController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Product $product)
     {
         //
         $validated = $request->validate([
             'name'    => ['required', 'string', 'max:255'],
-            'barcode' => ['nullable', 'string', 'max:100', 'unique:products,barcode,' . $product->id],
+            'bardcode' => ['nullable', 'string', 'max:100', 'unique:products,bardcode,' . $product->id],
             'price'   => ['required', 'numeric', 'min:0'],
             'stock'   => ['required', 'integer', 'min:0'],
         ]);
@@ -94,7 +95,7 @@ class ProductController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Product $product)
     {
         //
         $product->delete();
