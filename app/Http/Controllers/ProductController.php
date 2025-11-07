@@ -11,11 +11,19 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         //
-        $products = Product::orderBy('name')->get();
-        return view('products.index', compact('products'));
+        $query = Product::query();
+
+        if ($search = $request->get('search')) {
+            $query->where('name', 'like', "%{$search}%")
+                ->orWhere('bardcode', 'like', "%{$search}%");
+        }
+
+        $products = $query->orderBy('name')->paginate(10)->withQueryString();
+
+        return view('products.index', compact('products', 'search'));
     }
 
     /**

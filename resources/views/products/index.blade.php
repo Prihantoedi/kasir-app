@@ -34,22 +34,28 @@
       </tr>
     </thead>
     <tbody>
-      @foreach ($products as $product)
-        <tr class="border-b hover:bg-gray-50">
-          <td class="px-4 py-2">{{ $product->bardcode }}</td>
-          <td class="px-4 py-2">{{ $product->name }}</td>
-          <td class="px-4 py-2">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
-          <td class="px-4 py-2">{{ $product->stock }}</td>
-          <td class="px-4 py-2 text-center">
-            <a href="{{ route('products.edit', $product->id) }}" class="bg-yellow-200 text-white-600 px-4 py-1.5 rounded-lg hover:underline mr-2">Edit</a>
-            <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="inline">
-              @csrf @method('DELETE')
-              <button onclick="return confirm('Yakin hapus produk ini?')" class="bg-red-600 text-white px-4 py-1.5 rounded-lg hover:underline">Hapus</button>
-            </form>
-          </td>
-        </tr>
-      @endforeach
+        @forelse ($products as $product)
+            <tr class="border-b hover:bg-gray-50">
+            <td class="px-4 py-2">{{ $product->bardcode }}</td>
+            <td class="px-4 py-2">{{ $product->name }}</td>
+            <td class="px-4 py-2">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
+            <td class="px-4 py-2">{{ $product->stock }}</td>
+            <td class="px-4 py-2 text-center">
+                <a href="{{ route('products.edit', $product->id) }}" class="bg-yellow-200 text-white-600 px-4 py-1.5 rounded-lg hover:underline mr-2">Edit</a>
+                <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="inline">
+                @csrf @method('DELETE')
+                <button onclick="return confirm('Yakin hapus produk ini?')" class="bg-red-600 text-white px-4 py-1.5 rounded-lg hover:underline">Hapus</button>
+                </form>
+            </td>
+            </tr>
+        @empty
+          <tr><td colspan="5" class="text-center py-4 text-gray-500">Tidak ada produk ditemukan.</td></tr>
+        @endforelse
     </tbody>
   </table>
+
+  <div class="mt-4">
+    {{ $products->links() }}
+  </div>
 </div>
 @endsection
