@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 use App\Models\User;
 
@@ -19,18 +20,22 @@ class UserSeeder extends Seeder
         //
         // User::query()->delete();
 
-        User::create([
+        Role::create(['name' => 'admin']);
+        Role::create(['name' => 'kasir']);
+
+        $kasir = User::create([
             'name' => 'Kasir Satu',
             'email' => 'kasir@example.com',
             'password' => Hash::make('password'),
-            'role' => 'kasir',
         ]);
 
-        User::create([
+        $admin = User::create([
             'name' => 'Admin',
             'email' => 'admin@example.com',
             'password' => Hash::make('password'),
-            'role' => 'admin',
         ]);
+
+        $admin->assignRole('admin');
+        $kasir->assignRole('kasir');
     }
 }

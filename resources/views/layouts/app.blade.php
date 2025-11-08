@@ -44,7 +44,12 @@
 
             <!-- User + Logout -->
             <div class="flex items-center space-x-4">
-                <span class="text-sm text-white">Kasir: <strong>{{ auth()->user()->name }}</strong></span>
+                <span class="text-sm text-white">
+                    <strong>{{ auth()->user()->name }}</strong>
+                    <span class="ml-1 px-2 py-0.5 text-xs rounded bg-yellow-400 text-gray-800">
+                        {{ ucfirst(auth()->user()->getRoleNames()->first()) }}
+                    </span>
+                </span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit"
