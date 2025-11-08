@@ -15,7 +15,7 @@ class TransactionController extends Controller
     public function index(){
         $transactions = Transaction::with('items.product', 'user')
             ->latest()
-            ->get();
+            ->paginate(15);
         return view('transactions.index', compact('transactions'));
     }
 

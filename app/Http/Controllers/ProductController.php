@@ -22,8 +22,16 @@ class ProductController extends Controller
         }
 
         $products = $query->orderBy('name')->paginate(10)->withQueryString();
+        
+        // Get stats for all products (not just paginated)
+        $allProducts = Product::all();
+        $totalProducts = $allProducts->count();
+        $totalStock = $allProducts->sum('stock');
+        $totalValue = $allProducts->sum(function($p) {
+            return $p->price * $p->stock;
+        });
 
-        return view('products.index', compact('products', 'search'));
+        return view('products.index', compact('products', 'search', 'totalProducts', 'totalStock', 'totalValue'));
     }
 
     /**
@@ -43,7 +51,7 @@ class ProductController extends Controller
         //
         $validated = $request->validate([
             'name'    => ['required', 'string', 'max:255'],
-            'barcode' => ['nullable', 'string', 'max:100', 'unique:products,barcode'],
+            'bardcode' => ['nullable', 'string', 'max:100', 'unique:products,bardcode'],
             'price'   => ['required', 'numeric', 'min:0'],
             'stock'   => ['required', 'integer', 'min:0'],
         ]);
