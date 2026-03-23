@@ -265,9 +265,6 @@
     }
 
 
-
-   
-
     function addToCart(product) {
         const existing = cart.find(item => item.id === product.id);
         if (existing) existing.qty++;

@@ -26,6 +26,12 @@
 
                 <!-- Desktop Navigation -->
                 <div class="hidden md:flex items-center space-x-1">
+                    <a href="{{ route('dashboard') }}"
+                        class="flex items-center space-x-2 px-4 py-2 rounded-lg text-white hover:bg-white/20 font-medium transition-all duration-200 hover:scale-105 group">
+                        <i class="fas fa-chart-line text-lg group-hover:scale-110 transition-transform"></i>
+                        <span>Dashboard</span>
+                    </a>
+
                     <a href="{{ route('transactions.create') }}"
                         class="flex items-center space-x-2 px-4 py-2 rounded-lg text-white hover:bg-white/20 font-medium transition-all duration-200 hover:scale-105 group">
                         <i class="fas fa-plus-circle text-lg group-hover:scale-110 transition-transform"></i>
@@ -44,6 +50,11 @@
                                 class="flex items-center space-x-2 px-4 py-2 rounded-lg text-white hover:bg-white/20 font-medium transition-all duration-200 hover:scale-105 group">
                                 <i class="fas fa-box text-lg group-hover:scale-110 transition-transform"></i>
                                 <span>Produk</span>
+                            </a>
+                            <a href="{{ route('cashiers.index') }}"
+                                class="flex items-center space-x-2 px-4 py-2 rounded-lg text-white hover:bg-white/20 font-medium transition-all duration-200 hover:scale-105 group">
+                                <i class="fas fa-users text-lg group-hover:scale-110 transition-transform"></i>
+                                <span>Kasir</span>
                             </a>
                         @endif
                     @endauth
@@ -90,6 +101,13 @@
                  x-transition:leave-start="opacity-100 transform translate-y-0"
                  x-transition:leave-end="opacity-0 transform -translate-y-2"
                  class="md:hidden pb-4 space-y-2 border-t border-white/20 mt-2 pt-4">
+                <a href="{{ route('dashboard') }}"
+                    @click="mobileMenuOpen = false"
+                    class="flex items-center space-x-2 px-4 py-2 rounded-lg text-white hover:bg-white/20 font-medium transition-all duration-200">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+
                 <a href="{{ route('transactions.create') }}"
                     @click="mobileMenuOpen = false"
                     class="flex items-center space-x-2 px-4 py-2 rounded-lg text-white hover:bg-white/20 font-medium transition-all duration-200">
@@ -111,6 +129,12 @@
                             class="flex items-center space-x-2 px-4 py-2 rounded-lg text-white hover:bg-white/20 font-medium transition-all duration-200">
                             <i class="fas fa-box"></i>
                             <span>Produk</span>
+                        </a>
+                        <a href="{{ route('cashiers.index') }}"
+                            @click="mobileMenuOpen = false"
+                            class="flex items-center space-x-2 px-4 py-2 rounded-lg text-white hover:bg-white/20 font-medium transition-all duration-200">
+                            <i class="fas fa-users"></i>
+                            <span>Kasir</span>
                         </a>
                     @endif
                 @endauth
